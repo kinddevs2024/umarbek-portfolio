@@ -8,6 +8,12 @@ import styled from "styled-components";
 const DefaultGallery = () => {
     const { t } = useTranslation("global");
 
+    React.useEffect(() => {
+        if (window.location.hash === "#skills") {
+            document.getElementById("skills")?.scrollIntoView();
+        }
+    }, []);
+
     const data = [
         ["React", SiReact, "#00a7d6"],
         ["TypeScript", SiTypescript, "#3178c6"],
@@ -46,7 +52,7 @@ const DefaultGallery = () => {
 
     return (
         <div className=' w-full h-full justify-center text-wrap text-center text-2xl  items-center'>
-            <h1 className='m-10 '>
+            <h1 id="skills" className="m-10 scroll-mt-28">
             {t("len")}
             </h1>
         <div className="grid grid-cols-1 container   mb-20 gap-4 sm:grid-cols-2 md:grid-cols-3">

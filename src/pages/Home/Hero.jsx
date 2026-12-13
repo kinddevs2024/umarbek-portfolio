@@ -1,3 +1,4 @@
+import Highlights, { EmailLink } from './Highlights';
 import gsap from 'gsap';
 import React, { useEffect, useLayoutEffect } from 'react'
 import { } from 'react';
@@ -28,9 +29,10 @@ const Hero = () => {
                     <h1 className="sm:text-5xl font-extrabold text-xl md:max-w-[60%]  w-full text-center object-cover  - bg-no-repeat ">{t("gtext")}</h1>
                     <h1 className='sm:text-2xl text-md font-extralight md:w-full  sm:max-w-[60%] w-full px-4 text-center'>{t("vtext")}</h1>
                     <div className="flex gap-5 xl:hidden"><a href="https://t.me/UUmarbek_work">Telegram</a><a href="https://www.instagram.com/uumarbek_kd/">Instagram</a></div>
-                    <h1><MessageDialog /></h1>
+                    <div className="flex flex-wrap gap-5 justify-center items-center"><MessageDialog /><EmailLink /></div>
                 </div>
             </section>
+            <Highlights />
         </div>
     )
 }

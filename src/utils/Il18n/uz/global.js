@@ -1,4 +1,13 @@
 const global = {
+    workTitle: "Nimalar bilan shug‘ullanaman",
+    webWork: "Veb-dasturlash",
+    webWorkDetail: "React va TypeScript yordamida shaxsiy kabinetlar va boshqaruv panellarini yarataman. Node.js orqali API ishlab chiqaman va foydalanuvchi huquqlarini rollarga qarab sozlayman.",
+    mobileWork: "Mobil ilovalar",
+    mobileWorkDetail: "React Native va Expo bilan ishlayman. Logic Coin ilovasida chatlar orasida o‘tishni yaxshiladim va Android uchun yangilanish chiqardim.",
+    teachingWork: "Dars berish",
+    teachingWorkDetail: "Ozone school’da 9-sinf o‘quvchilariga sayt yaratishni, xatolarni topishni va sun’iy intellekt taklif qilgan kodni tekshirishni o‘rgataman.",
+    featured: "Tanlangan loyihalar",
+    allWorks: "Barcha loyihalar",
     fallback: "Xabar yuborilmadi. Menga yozing —",
     required: "Ikkala maydonni ham to‘ldiring",
     delivered: "Xabar yuborildi",

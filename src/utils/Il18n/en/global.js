@@ -1,4 +1,13 @@
 const global = {
+    workTitle: "What I do",
+    webWork: "Web development",
+    webWorkDetail: "I build dashboards and user portals with React and TypeScript. I develop Node.js APIs and implement role-based access.",
+    mobileWork: "Mobile apps",
+    mobileWorkDetail: "I work with React Native and Expo. For Logic Coin, I improved chat navigation and released an Android update.",
+    teachingWork: "Teaching",
+    teachingWorkDetail: "At Ozone school, I teach ninth graders to build websites, debug their code and review AI suggestions.",
+    featured: "Selected projects",
+    allWorks: "All projects",
     fallback: "Message not sent. Contact me on",
     required: "Fill in both fields",
     delivered: "Message sent",
