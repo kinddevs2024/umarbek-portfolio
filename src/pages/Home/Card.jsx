@@ -10,7 +10,12 @@ const Card = () => {
                         <span />
                         <span />
                         <span />
-                        <a href="/get_in_touch" aria-label="Message"><svg className="svg" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM4 6l8 6 8-6" fill="none" stroke="currentColor" strokeWidth="2"/></svg></a><div className="text">Message</div>
+                        <a href="/get_in_touch" aria-label="Message"><div className="svg mail-icon">
+                                <svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                    <rect x="2" y="4.5" width="20" height="15" rx="3.5" />
+                                    <path d="m3 6.5 7.4 5.7a2.6 2.6 0 0 0 3.2 0L21 6.5" />
+                                </svg>
+                            </div></a><div className="text">Message</div>
                     </li>
                     <li className="iso-pro">
                         <span />
@@ -92,6 +97,8 @@ const StyledWrapper = styled.div`
     inset 0 0 5px rgba(255, 255, 255, 0.5), 0 5px 5px rgba(0, 0, 0, 0.164);
 }
 
+.svg.mail-icon { display:grid; place-items:center; padding:0; }
+.dark & .svg.mail-icon {color:#b6d5de;}
 .text {
   opacity: 0;
   border-radius: 5px;

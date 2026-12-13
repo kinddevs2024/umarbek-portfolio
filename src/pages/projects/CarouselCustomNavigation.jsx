@@ -1,7 +1,7 @@
 import { Carousel } from "@material-tailwind/react";
 import styled from "styled-components";
 import React, {  } from 'react'
-import { useTranslation } from 'react-i18next';
+import ProjectPicker from "./ProjectPicker";
 import { Link } from "react-router-dom";
 import data from "./catalog.json";
 import Buttono from "./Buttono";
@@ -9,22 +9,10 @@ import Buttono from "./Buttono";
 
 export function CarouselCustomNavigation() {
 
-
-
-
-    const { t } = useTranslation("global");
-
     return (
         <Carousel
             className="rounded-xl   max-w-[1200px] [&>button]:bg-black/30 [&>button]:rounded-full"
-            navigation={({ setActiveIndex, activeIndex, length }) => (
-                <div className="absolute bottom-3 z-10 left-1/2 flex items-center gap-3 -translate-x-1/2">
-                    <select aria-label={t("projects")} className="rounded-lg border border-gray-400 bg-white text-gray-900 text-sm p-2 max-w-[60vw]" value={activeIndex} onChange={event=>setActiveIndex(Number(event.target.value))}>
-                        {data.map(({name},i)=><option key={name} value={i}>{name}</option>)}
-                    </select>
-                    <span className="whitespace-nowrap">{activeIndex+1} / {length}</span>
-                </div>
-            )}
+            navigation={props => <ProjectPicker {...props} />}
         >
 
 
@@ -48,12 +36,13 @@ export function CarouselCustomNavigation() {
                                 <img src={imageLink} loading={index===0?"eager":"lazy"} className="rounded-xl w-full aspect-[8/5] object-contain" alt={name} />
                                 </Link>
 
-                                <h1 className=" text-center "> {name}</h1>
-                                <h1 className=" flex flex-col  items-center gap-2" >
-                                    <span className="break-all text-sm">{new URL(linksite).hostname}</span>
-                                    {/* <Button/> */}
-                                    <Buttono linksite={linksite}/>
-                                </h1>
+                                <div className="project-info">
+                                    <div>
+                                        <h2>{name}</h2>
+                                        <p>{new URL(linksite).hostname}</p>
+                                    </div>
+                                    <Buttono linksite={linksite} />
+                                </div>
                             </div>
                         </StyledWrapper>
                     </div>
@@ -112,9 +101,38 @@ const StyledWrapper = styled.div`
   box-shadow: -5px 5px 5px rgba(0, 0, 0, 0.280);
 }
 
-.card h1 {
-  margin: 1.3rem;
-  text-shadow: -10px 5px 10px rgba(0, 0, 0, 0.573);
+.project-info {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1rem 1rem;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.project-info h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.project-info p {
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
+  color: #e1edf1;
+}
+
+.project-info > a {
+  justify-self: end;
+  padding: 0.625rem 1rem;
+}
+
+@media (max-width: 699px) {
+  .project-info {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 1rem 0.5rem 0.625rem;
+  }
 }
 
 
