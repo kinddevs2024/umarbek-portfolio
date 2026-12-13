@@ -1,9 +1,13 @@
 const global = {
+    fallback: "Xabar yuborilmadi. Menga yozing —",
+    required: "Ikkala maydonni ham to‘ldiring",
+    delivered: "Xabar yuborildi",
+    sending: "Yuborilmoqda…",
     projects: "loyihalar",
     aboutme: "Men haqimda",
     I: "Salom men Umarbek 👏",
-    gtext: "Raqamli mahsulotlar, brendlar va tajriba yaratish.",
-    vtext: "SFda mahsulot dizayneri va vizual dasturchi. Men UI/UX dizayni, sezgir veb-dizayn va vizual ishlab chiqishga ixtisoslashganman.",
+    gtext: "Full-stack dasturchi",
+    vtext: "React va Node.js yordamida veb-xizmatlar, React Native bilan mobil ilovalar yarataman. Veb-dasturlashdan dars beraman va o‘quvchilarga ilk loyihalarini yaratishda yordam beraman.",
     myprojects: "Mening loyihalarim",
     getintouch: "Bog'laning",
     Aboutsme: "Men haqimda",
@@ -16,7 +20,7 @@ const global = {
     mes: "xabar",
     mess: "habar yuborish",
     Info: "SHAXSIY MA'LUMOT",
-    infodis: "Hammaga Salom man Ulug'bekov umarbek frontend programmers man 1 yildan oshiqli Sait yasash boyicha opitga egaman",
+    infodis: "Men Umarbek Ulug‘bekovman. Veb va mobil ilovalar yarataman, dasturlashdan dars beraman.",
     name: "yosh",
     period: "davr",
     date: "sana",
@@ -26,8 +30,8 @@ const global = {
     highschool: "o'rta maktab",
     open: "veb-saytni oching",
     c: "Copied",
-    len: "Men bilgan dasturlash tillari",
-    otp : "men bilan bog'lanish uchun sayt yoki satianie tarmog'i orqali xabar yuboring",
+    len: "Ko‘nikmalarim",
+    otp: "Shakl orqali yoki ijtimoiy tarmoqlarda menga yozing.",
 
 }
 

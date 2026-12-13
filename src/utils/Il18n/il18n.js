@@ -29,10 +29,7 @@ const resources = {
 
 
 
-setTimeout(
-    
-    
-    i18n
+i18n
         .use(initReactI18next)
         .init({
             resources,
@@ -40,9 +37,6 @@ setTimeout(
             interpolation: {
                 escapeValue: false,
             },
-        })
-    
-    
-    , 2000);
+        });
 
 export default i18n;

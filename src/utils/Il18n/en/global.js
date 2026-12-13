@@ -1,9 +1,13 @@
 const global = {
+    fallback: "Message not sent. Contact me on",
+    required: "Fill in both fields",
+    delivered: "Message sent",
+    sending: "Sending…",
     projects: "projects",
     aboutme: "about me",
     I: "Hi, I am Umarbek 👏",
-    gtext: "Building digital products, brands, and experience.",
-    vtext: "A Product Designer and Visual Developer in SF. I specialize in UI/UX Design, Responsive Web Design, and Visual Development.",
+    gtext: "Full-stack developer",
+    vtext: "I build web services with React and Node.js and mobile apps with React Native. I also teach web development and help students build their first projects.",
     getintouch: "get in touch",
     myprojects: "my projects",
     Aboutsme: "Abouts me",
@@ -16,7 +20,7 @@ const global = {
     mes: "message",
     mess: "send message",
     Info: "PERSONAL INFORMATION",
-    infodis: "Hello everyone, I'm Ulug'bekov Umarbek, I'm a front-end programmer, I have more than 1 year of experience in creating a website.",
+    infodis: "I’m Umarbek Ulugbekov, a web and mobile developer and programming teacher.",
     name: "age",
     period: "period",
     date: "date",
@@ -26,8 +30,8 @@ const global = {
     highschool: "high school",
     open: "open site",
     c: "Copied",
-    len: "Programming languages ​​that i know",
-    otp: "to contact me send a message through the site or through social networks",
+    len: "My skills",
+    otp: "Use the form or reach me on social media.",
 }
 
 export default global;

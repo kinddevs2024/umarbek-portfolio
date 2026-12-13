@@ -11,7 +11,7 @@ import {
     Textarea,
 } from "@material-tailwind/react";
 import { useTranslation } from "react-i18next";
-import axios from "axios";
+import {useContact} from '../../useContact';
 import Rule from "../about_me/Rule";
 import gsap from "gsap";
 import { Link } from "react-router-dom";
@@ -21,32 +21,7 @@ import { Link } from "react-router-dom";
 function Login1() {
     const { t } = useTranslation("global");
 
-    const BOT_TOKEN = "8024482870:AAFq-p_4ZZ6MGK_fy-Fog51T530H6Em3BiE"
-    const MY_MOM = "6348045547"
-    const [name, setName] = useState("")
-    const [tel, setTel] = useState("")
-
-
-
-
-    const sapshenia = `
-  Name : ${name} 
-  Massage : ${tel}`
-    const sent_mesj = () => {
-        axios
-            .post(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
-                chat_id: MY_MOM,
-                text: sapshenia,
-            })
-            .then((response) => {
-                console.log("Message sent:", response.data);
-            })
-            .catch((error) => {
-                console.error("Error sending message:", error);
-            }).then(() => {
-                setOpen(!open);
-            })
-    };
+    const {name,setName,tel,setTel,status,sent_mesj} = useContact()
     return (
         <section className="  mb-20 .section px-8">
             <div className="container mx-auto h-screen grid place-items-center">
@@ -69,7 +44,7 @@ function Login1() {
                     </CardHeader>
                     <CardBody>
                         <form
-                            action="#"
+                            onSubmit={sent_mesj}
                             className="flex flex-col gap-4 md:mt-12"
                         >
                             <div>
@@ -84,22 +59,22 @@ function Login1() {
 
                                         label={t("tel")}
                                         className=' '
-                                        value={name}
+                                        maxLength={150} value={name}
                                         onChange={(e) => setName(e.target.value)}
                                     />
                                     <Textarea
-                                        value={tel}
+                                        maxLength={2000} value={tel}
                                         className=''
                                         onChange={(e) => setTel(e.target.value)}
                                         label={t("mes")} />
                                 </div>
 
                             </div>
-                            <Button variant="gradient" className='text-white flex justify-center items-center gap-3 bg-gradient-to-tr from-green-400 to-green-700' onClick={sent_mesj}>
-                                send message
+                            {status && <div role="status" className="text-sm p-2">{t(status)} {status==="fallback" && <a className="underline" href="https://t.me/UUmarbek_work" target="_blank" rel="noreferrer">Telegram ↗</a>}</div>}
+<Button type="button" variant="gradient" className='text-white flex justify-center items-center gap-3 bg-gradient-to-tr from-green-400 to-green-700' disabled={status==="sending"} onClick={sent_mesj}>{t("mess")}
                                 <img className="h-6" src="https://img.icons8.com/color/480/telegram-app--v1.png" alt="telegram" />
                             </Button>
-                            <Link to={"https://www.instagram.com/charityhends"}>
+                            <Link to={"https://www.instagram.com/uumarbek_kd/"}>
                                 <Button
                                     variant="outlined"
                                     size="lg"
@@ -114,7 +89,7 @@ function Login1() {
                                     instagram
                                 </Button>
                             </Link>
-                            <Link to={"https://www.facebook.com/tohirbek.mansurov?locale=ru_RU"}>
+                            <Link to={"https://t.me/UUmarbek_work"}>
                                 <Button
                                     variant="outlined"
                                     size="lg"
@@ -122,11 +97,11 @@ function Login1() {
                                     fullWidth
                                 >
                                     <img
-                                        src={`https://img.icons8.com/fluency/48/facebook-new.png`}
+                                        src={`https://img.icons8.com/fluency/48/telegram-app.png`}
                                         alt="google"
                                         className="h-6 w-6"
                                     />
-                                    facebook
+                                    Telegram
                                 </Button>
                             </Link>
                             <Link className=" cursor-none" to={"https://youtube.com/@uu-motivations?si=ESlzGuQcKBohqsr4"}>

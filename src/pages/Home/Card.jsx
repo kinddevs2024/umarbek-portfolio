@@ -10,22 +10,13 @@ const Card = () => {
                         <span />
                         <span />
                         <span />
-                        <a href="https://www.facebook.com/tohirbek.mansurov?locale=ru_RU">
-                            <svg
-                                viewBox="0 0 320 512"
-                                xmlns="http://www.w3.org/2000/svg"
-                                className="svg"
-                            >
-                                <path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z" />
-                            </svg>
-                        </a>
-                        <div className="text">Facebook</div>
+                        <a href="/get_in_touch" aria-label="Message"><svg className="svg" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM4 6l8 6 8-6" fill="none" stroke="currentColor" strokeWidth="2"/></svg></a><div className="text">Message</div>
                     </li>
                     <li className="iso-pro">
                         <span />
                         <span />
                         <span />
-                        <a href="https://t.me/chertyhends">
+                        <a aria-label="Telegram" href="https://t.me/UUmarbek_work">
                             <svg viewBox="0 0 48 48" className="svg"
                                 fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M41.4193 7.30899C41.4193 7.30899 45.3046 5.79399 44.9808 9.47328C44.8729 10.9883 43.9016 16.2908 43.1461 22.0262L40.5559 39.0159C40.5559 39.0159 40.3401 41.5048 38.3974 41.9377C36.4547 42.3705 33.5408 40.4227 33.0011 39.9898C32.5694 39.6652 24.9068 34.7955 22.2086 32.4148C21.4531 31.7655 20.5897 30.4669 22.3165 28.9519L33.6487 18.1305C34.9438 16.8319 36.2389 13.8019 30.8426 17.4812L15.7331 27.7616C15.7331 27.7616 14.0063 28.8437 10.7686 27.8698L3.75342 25.7055C3.75342 25.7055 1.16321 24.0823 5.58815 22.459C16.3807 17.3729 29.6555 12.1786 41.4193 7.30899Z" fill="#3D606E"></path> </g></svg>
                         </a>
@@ -35,7 +26,7 @@ const Card = () => {
                         <span />
                         <span />
                         <span />
-                        <a href="https://www.instagram.com/uumar_bek/">
+                        <a aria-label="Instagram" href="https://www.instagram.com/uumarbek_kd/">
                             <svg
                                 className="svg"
                                 xmlns="http://www.w3.org/2000/svg"

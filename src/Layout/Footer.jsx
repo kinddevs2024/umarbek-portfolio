@@ -81,7 +81,7 @@ export function Footer() {
 
               </svg>
             </Typography>
-            <Typography as="a" href="https://www.instagram.com/kind_devs/" className="opacity-80 transition-opacity hover:opacity-100    =">
+            <Typography as="a" href="https://www.instagram.com/uumarbek_kd/" className="opacity-80 transition-opacity hover:opacity-100    =">
               <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path
                   fill-rule="evenodd"

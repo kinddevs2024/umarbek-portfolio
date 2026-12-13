@@ -1,5 +1,5 @@
 import React, { useLayoutEffect, useState } from 'react'
-import axios from 'axios';
+import {useContact} from '../../useContact';
 import {
   Button,
   Dialog,
@@ -33,31 +33,7 @@ const MessageDialog = () => {
 
   const handleOpen = () => setOpen(!open);
 
-  const BOT_TOKEN = "8024482870:AAFq-p_4ZZ6MGK_fy-Fog51T530H6Em3BiE"
-  const MY_MOM = "6348045547"
-  const [name, setName] = useState("")
-  const [tel, setTel] = useState("")
-
-
-
-  const sapshenia = `
-Name : ${name} 
-Massage : ${tel} `
-  const sent_mesj = () => {
-    axios
-      .post(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
-        chat_id: MY_MOM,
-        text: sapshenia,
-      })
-      .then((response) => {
-        console.log("Message sent:", response.data);
-      })
-      .catch((error) => {
-        console.error("Error sending message:", error);
-      }).then(() => {
-        setOpen(!open);
-      })
-  };
+  const {name,setName,tel,setTel,status,sent_mesj} = useContact()
 
   return (
     <div className=' '>
@@ -66,7 +42,7 @@ Massage : ${tel} `
         <div className="flex   items-center justify-between">
           <DialogHeader className="flex flex-col items-start ">
             <Typography className="mb-1 max-w-64 text-wrap " variant="h4">
-              {t("message")}<Link to={"https://t.me/kinddevs"}>{"kinddevs"}</Link>
+              {t("message")}<Link to={"https://t.me/UUmarbek_work"}>{"UUmarbek_work"}</Link>
             </Typography>
           </DialogHeader>
           <svg
@@ -92,11 +68,11 @@ Massage : ${tel} `
 
               label={t("tel")}
               className=' '
-              value={name}
+              maxLength={150} value={name}
               onChange={(e) => setName(e.target.value)}
             />
             <Textarea
-              value={tel}
+              maxLength={2000} value={tel}
               className=''
               onChange={(e) => setTel(e.target.value)}
               label={t("mes")} />
@@ -106,8 +82,8 @@ Massage : ${tel} `
           <Button variant="text" className='text-red-700' onClick={handleOpen}>
             cancel
           </Button>
-          <Button variant="gradient" className='text-white bg-gradient-to-tr from-green-400 to-green-700' onClick={sent_mesj}>
-            send message
+          {status && <div role="status" className="text-sm p-2">{t(status)} {status==="fallback" && <a className="underline" href="https://t.me/UUmarbek_work" target="_blank" rel="noreferrer">Telegram ↗</a>}</div>}
+<Button type="button" variant="gradient" className='text-white bg-gradient-to-tr from-green-400 to-green-700' disabled={status==="sending"} onClick={sent_mesj}>{t("mess")}
           </Button>
         </DialogFooter>
       </Dialog>
