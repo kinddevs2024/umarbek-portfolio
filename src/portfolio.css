@@ -1,0 +1,45 @@
+*{box-sizing:border-box}
+:root{font:17px/1.55 Arial,sans-serif;--line:#292b38;--accent:#939aff;scroll-behavior:smooth}
+body{max-width:1320px;padding:0 6vw;margin:auto!important}
+a,button,summary{color:inherit;text-decoration:none;cursor:pointer;transition:.2s}
+a:hover,summary:hover{color:var(--accent)}
+header,nav,.stack,.choices{display:flex;align-items:center;justify-content:space-between}
+header{padding:23px 0;border-bottom:1px solid var(--line);font-size:15px}
+nav{gap:40px;color:#c7c8d6}.logo{font-size:29px;letter-spacing:-2px;font-weight:bold}
+span,small,.tech{color:var(--accent)}
+.contact,.primary{display:inline-block;border-radius:12px;border:1px solid #444654;padding:10px 20px}
+.hero{display:flex;position:relative;align-items:center;min-height:clamp(530px,46vw,680px);isolation:isolate}
+canvas{position:absolute;width:53%;right:-4%;z-index:-1;background:radial-gradient(closest-side,#20247188,transparent);filter:drop-shadow(0 0 14px #545cff66)}
+h1,h2,h3{margin:0;line-height:1.06;letter-spacing:-.055em}
+h1{font-size:clamp(74px,9vw,138px);margin:26px 0 5px;letter-spacing:-.08em}
+h2{font-size:clamp(38px,5vw,68px);margin:15px 0 44px}
+.hero h2{font-size:clamp(30px,3.6vw,56px);color:#bcbfd4;font-weight:400;margin:0}
+small,time,figcaption,.tech{font:14px/1.5 Consolas,monospace}
+small{letter-spacing:.06em}.intro small{color:#dadbe6}
+i{display:inline-block;width:8px;height:8px;background:#61e8ab;border-radius:50%;margin-right:8px;box-shadow:0 0 12px #61e8ab}
+p{color:#b7bbcd;line-height:1.65;margin:22px 0}.intro p{max-width:min(455px,44vw);margin:25px 0 32px}
+.primary{background:#595df3;padding:14px 24px;border:none;font-weight:bold}.primary:hover{background:#777bff;color:white;transform:translateY(-2px)}.github{margin-left:27px}
+.stack{padding:26px 0;color:#bdc1d3;border-block:1px solid var(--line);flex-wrap:wrap;gap:15px}
+.stack b{font-weight:500}.stack b:before{content:'✦';margin-right:10px;color:#777eec}
+section:not(.hero),footer{padding-top:100px}
+article,#about{display:grid;grid-template-columns:1.1fr 1fr;gap:7%;align-items:center}
+article{padding:42px 0;border-top:1px solid var(--line)}
+h3{font-size:clamp(32px,4vw,54px);margin:12px 0 20px}
+.demo{border-radius:24px;display:grid;place-items:center;min-height:350px;background:radial-gradient(ellipse at top right,#acb9ff,transparent 65%),linear-gradient(135deg,#26246c,#656aff);padding:24px}
+.d1{background:radial-gradient(ellipse at bottom left,#befff1,transparent 65%),linear-gradient(135deg,#11afaa,#104166)}
+.d2{background:radial-gradient(ellipse at top left,#ffdaa9,transparent 65%),linear-gradient(135deg,#f85e4d,#662645)}
+.panel{width:100%;max-width:350px;background:#10111cf5;border:1px solid #ffffff40;padding:24px;border-radius:20px;box-shadow:0 22px 45px #060a2844}
+.panel strong{display:block;font-size:25px;margin:12px 0}.choices{gap:4px;background:#232538;padding:4px;border-radius:10px}
+button{border:0;background:none;padding:10px 3px;border-radius:7px;flex:auto;font-size:13px}button:hover{background:#ffffff20}button[aria-pressed=true]{background:#595df3}
+.result{font-size:15px;color:#c6c9da;margin-top:20px}
+figcaption{color:#989bad;margin-top:10px;font-size:12px}
+summary{list-style:none;margin-top:25px;border-top:1px solid var(--line);padding:16px 0}summary:after{content:'+';float:right}details[open] summary:after{content:'−'}
+.job{display:grid;grid-template-columns:1fr 1.15fr 2fr;align-items:center;gap:18px;padding:24px 0;border-top:1px solid var(--line);color:#b7bbcd}.job b{font-size:21px;color:white}
+#about{align-items:start}#about p:first-child{margin-top:0}footer{margin:80px 0;border-top:1px solid var(--line)}.up{float:right;padding-top:14px}
+@media(max-width:800px){
+nav{gap:16px}.hero{flex-direction:column-reverse;align-items:start;padding:40px 0 0}.intro p{max-width:100%}canvas{position:static;width:min(100%,400px);align-self:center}
+article,#about,.job{grid-template-columns:1fr;gap:22px}.job{gap:6px}.stack{display:grid;grid-template-columns:repeat(2,1fr);font-size:15px}
+section:not(.hero),footer{padding-top:65px}.demo{min-height:285px;padding:14px}.panel{padding:15px}h2{margin-bottom:24px}h1{font-size:16vw}
+}
+@media(max-width:580px){header{flex-wrap:wrap;gap:18px}nav{order:3;width:100%}.up{float:none;display:block;margin-top:20px}.contact{padding:8px 12px}button{font-size:12px}.primary{padding:13px 18px}.github{margin-left:18px}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none}}
