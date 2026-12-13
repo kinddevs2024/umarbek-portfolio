@@ -1,7 +1,6 @@
 import { Carousel } from "@material-tailwind/react";
 import styled from "styled-components";
 import React, {  } from 'react'
-import ProjectPicker from "./ProjectPicker";
 import { Link } from "react-router-dom";
 import data from "./catalog.json";
 import Buttono from "./Buttono";
@@ -12,7 +11,7 @@ export function CarouselCustomNavigation() {
     return (
         <Carousel
             className="rounded-xl   max-w-[1200px] [&>button]:bg-black/30 [&>button]:rounded-full"
-            navigation={props => <ProjectPicker {...props} />}
+            navigation={() => null}
         >
 
 
@@ -24,7 +23,7 @@ export function CarouselCustomNavigation() {
 
                     <div>
                         <StyledWrapper className="StyledWrapper " >
-                            <div className="card dark:bg-[#3d606eb4] mx-9 my-20 md:mx-20">
+                            <div className="card dark:bg-[#3d606eb4] mx-9 mt-20 mb-8 md:mx-20">
                                 <div className="align">
                                     <span className="red" />
                                     <span className="yellow" />

@@ -98,7 +98,6 @@ const StyledWrapper = styled.div`
 }
 
 .svg.mail-icon { display:grid; place-items:center; padding:0; }
-.dark & .svg.mail-icon {color:#b6d5de;}
 .text {
   opacity: 0;
   border-radius: 5px;
