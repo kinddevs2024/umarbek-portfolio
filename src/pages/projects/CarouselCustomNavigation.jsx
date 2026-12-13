@@ -19,7 +19,7 @@ export function CarouselCustomNavigation() {
 
 
             {data.map(({ imageLink, name, linksite }, index) => (
-                <div key={index} >
+                <div data-project="" key={index} >
 
                     <div>
                         <StyledWrapper className="StyledWrapper " >

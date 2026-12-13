@@ -10,4 +10,32 @@
     margin: 0;
     padding: 0;
   }
-  
+
+.home-intro {
+  min-height: calc(100vh - var(--nav-height, 0px));
+  min-height: calc(100dvh - var(--nav-height, 0px));
+  display: grid;
+  align-items: center;
+  padding-block: 2rem;
+}
+.home-intro img { width: 100%; height: auto; }
+@media (max-height: 800px), (max-width: 640px) {
+  .home-intro > div { gap: 0.85rem; }
+  .home-intro h1:first-child { width: min(70vw, 32vh, 18rem); }
+}
+.link-arrow {
+  display: inline-block;
+  width: 1.12em;
+  height: 1.12em;
+  vertical-align: -0.16em;
+  stroke-width: 2.2;
+  transform-origin: center;
+  transition: transform 380ms cubic-bezier(.2,.85,.3,1.25);
+}
+a:is(:hover,:focus-visible) .link-arrow,
+[data-project] .card:is(:hover,:focus-within) .link-arrow {
+  transform: rotate(-35deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .link-arrow {transition: none}
+}

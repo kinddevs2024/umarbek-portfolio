@@ -1,5 +1,4 @@
 import { Typography, } from "@material-tailwind/react";
-import gsap from "gsap";
 import React, { useEffect, useLayoutEffect } from 'react'
 import { useTranslation } from "react-i18next";
 import { Link, NavLink } from "react-router-dom";
@@ -21,17 +20,8 @@ const LINKS = [
 
 const currentYear = new Date().getFullYear();
 
-
 export function Footer() {
   const { t } = useTranslation("global");
-
-       
-  useLayoutEffect(() =>{
-    gsap.to("footer",{rotation:0,  delay:2});
-    gsap.to("footer",{ scale:1,  delay:1.5},);
-    gsap.to("footer",{ scale:0 , delay:0},);
-
-});
 
   return (
     <footer data-aos="zoom-in" className=" mt-20 relative h-auto dark:text-white w-full">
@@ -119,9 +109,5 @@ export function Footer() {
     </footer>
   );
 }
-
-
-
-
 
 export default Footer

@@ -1,3 +1,4 @@
+import LinkArrow from "../../Layout/LinkArrow";
 import React, { useEffect, useLayoutEffect, useState } from "react";
 
 // @components
@@ -29,7 +30,7 @@ function Login1() {
                     shadow={false}
                     className="md:px-24 md:py-14 py-8 border border-gray-300"
                 >
-                    <CardHeader shadow={false} floated={false} className="text-center">
+                    <CardHeader data-enter-list="" shadow={false} floated={false} className="text-center">
                         <Typography
                             variant="h1"
                             color="blue-gray"
@@ -43,7 +44,7 @@ function Login1() {
                         </Typography>
                     </CardHeader>
                     <CardBody>
-                        <form
+                        <form data-enter-list=""
                             onSubmit={sent_mesj}
                             className="flex flex-col gap-4 md:mt-12"
                         >
@@ -70,7 +71,7 @@ function Login1() {
                                 </div>
 
                             </div>
-                            {status && <div role="status" className="text-sm p-2">{t(status)} {status==="fallback" && <a className="underline" href="https://t.me/UUmarbek_work" target="_blank" rel="noreferrer">Telegram ↗</a>}</div>}
+                            {status && <div role="status" className="text-sm p-2">{t(status)} {status==="fallback" && <a className="underline" href="https://t.me/UUmarbek_work" target="_blank" rel="noreferrer">Telegram <LinkArrow /></a>}</div>}
 <Button type="button" variant="gradient" className='text-white flex justify-center items-center gap-3 bg-gradient-to-tr from-green-400 to-green-700' disabled={status==="sending"} onClick={sent_mesj}>{t("mess")}
                                 <img className="h-6" src="https://img.icons8.com/color/480/telegram-app--v1.png" alt="telegram" />
                             </Button>

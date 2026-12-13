@@ -2,17 +2,17 @@ import gsap from 'gsap';
 import React, { useLayoutEffect } from 'react'
 const Loader = () => {
 
-    useLayoutEffect(() =>{
-        gsap.to(".loader",{rotation:0,});
-        gsap.to(".loader",{ scale:1, },);
-        gsap.to(".loader",{ scale:0 , delay:1},);
+    useLayoutEffect(() => {
+        const overlay = document.getElementById("id");
+        const hide = () => overlay.classList.add("hidden");
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            hide();
+            return;
+        }
+        const tween = gsap.to(".loader", {scale: 0, delay: 1, duration: 0.5, onComplete: hide});
+        return () => tween.kill();
+    }, []);
 
-    });
-
-    const myTimeout = setTimeout(myGreeti, 1500);
-    function myGreeti() {
-        document.getElementById("id").classList.add("hidden");
-    }
     return (
         <div>
             <div id='id' className='w-screen h-screen     fixed top-0 z-50  flex bg-white dark:bg-bg-dark justify-center items-center'>

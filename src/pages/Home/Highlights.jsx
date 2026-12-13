@@ -1,3 +1,4 @@
+import LinkArrow from "../../Layout/LinkArrow";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { FiCode, FiSmartphone, FiBookOpen, FiMail } from "react-icons/fi";
@@ -11,13 +12,13 @@ export default function Highlights() {
     [FiBookOpen, "teachingWork"],
   ];
   return (
-    <section className="mx-auto w-full max-w-4xl px-6 pb-16">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-blue-gray-200 pb-4">
+    <section className="mt-10 mx-auto w-full max-w-4xl px-6 pb-16">
+      <div data-enter-list="" className="flex flex-wrap items-center justify-between gap-3 border-b border-blue-gray-200 pb-4">
         <h2 className="text-2xl font-bold">{t("workTitle")}</h2>
-        <Link className="underline underline-offset-4" to="/about_me#skills">{t("len")} →</Link>
+        <Link className="underline underline-offset-4" to="/about_me#skills">{t("len")} <LinkArrow /></Link>
       </div>
       {rows.map(([Icon, key]) => (
-        <div key={key} className="flex items-start gap-4 border-b border-blue-gray-100 py-5">
+        <div data-enter="" key={key} className="flex items-start gap-4 border-b border-blue-gray-100 py-5">
           <Icon size={24} className="mt-1 shrink-0 text-[#3d606e] dark:text-blue-gray-100" aria-hidden="true" />
           <div>
             <h3 className="font-bold text-lg">{t(key)}</h3>
@@ -25,15 +26,15 @@ export default function Highlights() {
           </div>
         </div>
       ))}
-      <div className="mt-12 flex flex-wrap items-center justify-between gap-3">
+      <div data-enter-list="" className="mt-12 flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-2xl font-bold">{t("featured")}</h2>
-        <Link to="/projects" className="underline underline-offset-4">{t("allWorks")} ({projects.length}) →</Link>
+        <Link to="/projects" className="underline underline-offset-4">{t("allWorks")} ({projects.length}) <LinkArrow /></Link>
       </div>
       <div className="grid gap-6 sm:grid-cols-3 mt-6">
         {projects.slice(0, 3).map(({name, imageLink, linksite}) => (
-          <a key={name} href={linksite} target="_blank" rel="noreferrer" className="group">
+          <a data-enter="" key={name} href={linksite} target="_blank" rel="noreferrer" className="group">
             <img className="aspect-[8/5] w-full object-contain rounded-xl shadow-md transition-transform group-hover:-translate-y-1" src={imageLink} alt="" loading="lazy" />
-            <h3 className="mt-3 font-semibold">{name} ↗</h3>
+            <h3 className="mt-3 font-semibold">{name} <LinkArrow /></h3>
           </a>
         ))}
       </div>

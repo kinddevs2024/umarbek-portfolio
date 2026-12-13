@@ -1,3 +1,4 @@
+import LinkArrow from "../../Layout/LinkArrow";
 import React, { useLayoutEffect, useState } from 'react'
 import {useContact} from '../../useContact';
 import {
@@ -13,21 +14,10 @@ import {
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import Rule from './Rule';
-import gsap from 'gsap';
 
 const MessageDialog = () => {
 
-
-
-  useLayoutEffect(() =>{
-    gsap.to("Button",{rotation:0,  delay:2});
-    gsap.to(".mess",{ scale:1,  delay:1.4},);
-    gsap.to(".mess",{ scale:0 , delay:0},);
-
-});
-
   const { t } = useTranslation("global");
-
 
   const [open, setOpen] = React.useState(false);
 
@@ -82,7 +72,7 @@ const MessageDialog = () => {
           <Button variant="text" className='text-red-700' onClick={handleOpen}>
             cancel
           </Button>
-          {status && <div role="status" className="text-sm p-2">{t(status)} {status==="fallback" && <a className="underline" href="https://t.me/UUmarbek_work" target="_blank" rel="noreferrer">Telegram ↗</a>}</div>}
+          {status && <div role="status" className="text-sm p-2">{t(status)} {status==="fallback" && <a className="underline" href="https://t.me/UUmarbek_work" target="_blank" rel="noreferrer">Telegram <LinkArrow /></a>}</div>}
 <Button type="button" variant="gradient" className='text-white bg-gradient-to-tr from-green-400 to-green-700' disabled={status==="sending"} onClick={sent_mesj}>{t("mess")}
           </Button>
         </DialogFooter>

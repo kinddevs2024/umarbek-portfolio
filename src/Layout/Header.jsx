@@ -10,24 +10,10 @@ import { NavLink } from "react-router-dom";
 import ThemeToggle from "./ThemeToggle";
 import { MenuDefault } from "../utils/Switcherbtn";
 import { useTranslation } from 'react-i18next';
-import gsap from "gsap";
 import LanguageSwitcher from "../utils/SwitcherLanguage";
 import useEnhancedEffect from "@mui/material/utils/useEnhancedEffect";
 
-
-
-
-
-
-
 export function Header() {
-
-  useEffect(() => {
-    gsap.to(".heder", { rotation: 0, delay: 2 });
-    gsap.to(".heder", { scale: 1, delay: 1.5 },);
-    gsap.to(".heder", { scale: 0, delay: 0 },);
-
-  });
 
   const { i18n } = useTranslation();
 
@@ -137,9 +123,6 @@ export function Header() {
     </ul>
   );
 
-
-
-
   return (
     <Navbar className=" backdrop-blur-sm 	 sticky top-3 z-20  mx-auto max-w-screen-xl px-4 py-2 lg:px-8 lg:py-4 container">
       <div className="   mx-auto flex items-center justify-between text-blue-gray-900">
@@ -163,8 +146,6 @@ export function Header() {
           >
             <ThemeToggle />
             <MenuDefault />
-
-
 
           </div>
 
@@ -209,7 +190,6 @@ export function Header() {
 
       </div>
 
-
       <MobileNav open={openNav}>
         <div className="ml-[10%]  flex justify-between  items-center  ">
           {navList}
@@ -218,14 +198,10 @@ export function Header() {
             <MenuDefault />
           </div>
 
-
         </div>
       </MobileNav>
     </Navbar>
   );
 }
-
-
-
 
 export default Header;

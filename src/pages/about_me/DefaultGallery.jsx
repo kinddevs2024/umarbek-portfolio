@@ -52,12 +52,12 @@ const DefaultGallery = () => {
 
     return (
         <div className=' w-full h-full justify-center text-wrap text-center text-2xl  items-center'>
-            <h1 id="skills" className="m-10 scroll-mt-28">
+            <h1 data-enter="" id="skills" className="m-10 scroll-mt-28">
             {t("len")}
             </h1>
         <div className="grid grid-cols-1 container   mb-20 gap-4 sm:grid-cols-2 md:grid-cols-3">
             {data.map(([info, Icon, color], index) => (
-                <div key={index}>
+                <div data-skill="" key={index}>
                     <StyledWrapper>
                         <div className="card  s mb-5 z-0">
 
